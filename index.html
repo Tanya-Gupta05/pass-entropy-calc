@@ -1,0 +1,91 @@
+<!<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Entropy Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding-top: 50px;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px gray;
+        }
+        input {
+            width: 90%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 8px 20px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Password Entropy Calculator</h2>
+
+    <input type="password" id="password" placeholder="Enter password">
+
+    <br><br>
+    <button onclick="calculateEntropy()">Check Strength</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+function calculateEntropy() {
+    var password = document.getElementById("password").value;
+    var length = password.length;
+
+    var lower = false, upper = false, digit = false, symbol = false;
+
+    for (var i = 0; i < password.length; i++) {
+        var c = password[i];
+        if (c >= 'a' && c <= 'z') lower = true;
+        else if (c >= 'A' && c <= 'Z') upper = true;
+        else if (c >= '0' && c <= '9') digit = true;
+        else symbol = true;
+    }
+
+    var pool = 0;
+    if (lower) pool += 26;
+    if (upper) pool += 26;
+    if (digit) pool += 10;
+    if (symbol) pool += 32;
+
+    var entropy = length * (Math.log(pool) / Math.log(2));
+    var strength = "";
+
+    if (entropy < 40)
+        strength = "WEAK";
+    else if (entropy < 60)
+        strength = "MEDIUM";
+    else
+        strength = "STRONG";
+
+    document.getElementById("output").innerHTML =
+        "Password Length: " + length +
+        "<br>Character Pool Size: " + pool +
+        "<br>Entropy: " + entropy.toFixed(2) + " bits" +
+        "<br>Password Strength: " + strength;
+}
+</script>
+
+</body>
+</html>
